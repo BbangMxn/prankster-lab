@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="사진 준비 중">
+  <!-- Imageless product tile: photo-tile tone, the brand's red square, one quiet line. No fake product art, so it never reads as a photo. -->
+  <rect width="500" height="500" fill="#f3f3f0"/>
+  <rect x="236" y="214" width="28" height="28" fill="#d71920"/>
+  <text x="250" y="292" text-anchor="middle" font-family="Wanted Sans Variable, Wanted Sans, sans-serif" font-size="22" font-weight="600" fill="#6f6f6b">사진 준비 중</text>
+</svg>

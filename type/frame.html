@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>type lab frame</title>
+<script src="fonts.js"></script>
+<script src="data.js"></script>
+<style>
+  :root {
+    --base: 14px; --lh: 1.5; --title-w: 700; --ls: 0em; --clamp: 2;
+    --bg: #fff; --fg: #111; --sub: #666; --line: #e8e8e8; --chip: #f2f2f2; --accent: #e60023;
+  }
+  :root[data-theme="dark"] { --bg: #111; --fg: #f1f1f1; --sub: #a3a3a3; --line: #2a2a2a; --chip: #222; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color: var(--fg); }
+  body { margin: 0; font-family: var(--stack); font-size: var(--base); line-height: var(--lh); letter-spacing: var(--ls); -webkit-font-smoothing: antialiased; }
+  :lang(ja) { font-family: var(--stack-ja); }
+  .keep :lang(ko), .keep:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  .tnum .price, .tnum .num { font-variant-numeric: tabular-nums; }
+  header { position: sticky; top: 0; background: var(--bg); padding: 12px 16px 8px; border-bottom: 1px solid var(--line); z-index: 2; }
+  .brand { font-weight: 800; font-size: calc(var(--base) * 1.43); letter-spacing: -0.02em; }
+  .search { margin-top: 8px; background: var(--chip); border-radius: 999px; padding: 8px 14px; color: var(--sub); font-size: var(--base); }
+  section { padding: 16px; border-bottom: 8px solid var(--chip); }
+  h2 { margin: 0 0 10px; font-size: calc(var(--base) * 1.29); font-weight: var(--title-w); line-height: 1.3; letter-spacing: -0.01em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); border-radius: 999px; padding: 4px 10px; font-size: calc(var(--base) * 0.86); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px var(--gap, 10px); }
+  .card img, .hero img { width: 100%; height: auto; aspect-ratio: var(--ratio, 1); object-fit: var(--fit, contain); border-radius: 12px; background: #fff; display: block; }
+  :root[data-theme="dark"] .card img, :root[data-theme="dark"] .hero img { background: #f4f4f4; }
+  .card .name { margin-top: 6px; font-weight: 600; font-size: var(--base); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: var(--clamp); -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { margin-top: 2px; color: var(--sub); font-size: calc(var(--base) * 0.86); display: flex; gap: 6px; flex-wrap: wrap; }
+  .badge { font-size: calc(var(--base) * 0.79); font-weight: 800; padding: 1px 6px; border-radius: 4px; background: var(--fg); color: var(--bg); }
+  .hero h1 { margin: 12px 0 6px; font-size: calc(var(--base) * 1.57); font-weight: var(--title-w); line-height: 1.3; letter-spacing: -0.015em; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--line); }
+  .row .store { font-weight: 600; }
+  .price { font-weight: 800; font-size: calc(var(--base) * 1.14); }
+  .desc { color: var(--fg); margin: 8px 0 0; }
+  .spec { display: grid; gap: 4px; }
+  .spec div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--bg); border-top: 1px solid var(--line); text-align: center; font-size: calc(var(--base) * 0.79); font-weight: 600; padding: 8px 0 10px; }
+  nav span:first-child { color: var(--accent); }
+</style>
+</head>
+<body>
+<header><div class="brand">Prankster</div><div class="search" id="search"></div></header>
+<main id="content"></main>
+<nav id="tabs"></nav>
+<script>
+const q = new URLSearchParams(location.search);
+const F = window.LAB_FONTS, D = window.LAB_DATA;
+const loc = q.get('lang') || 'ja';
+const ko = F.ko[q.get('ko') || 'wanted'], ja = F.ja[q.get('ja') || 'plexjp'];
+const mode = q.get('mode') || 'mix';
+const root = document.documentElement;
+root.lang = loc;
+root.dataset.theme = q.get('theme') || 'light';
+for (const k of ['base', 'lh', 'title-w', 'ls', 'clamp', 'ratio', 'fit']) if (q.get(k)) root.style.setProperty('--' + k, q.get(k));
+// Image size from the source's own copies (CDJapan s/m/l/x); other hosts are left as they are.
+const size = q.get('img') || 'l';
+const pick = (u) => (u || '').replace(/\/pictures\/[smlx]\//, `/pictures/${size}/`);
+if (q.get('gap') === 'tight') root.style.setProperty('--gap', '4px');
+if (q.get('keep') === '1') document.body.classList.add('keep');
+if (q.get('tnum') !== '0') document.body.classList.add('tnum');
+const fallback = 'sans-serif';
+// mix: one stack for every text (the current web). lang: each language's stack names only its own web font,
+// so a page never downloads the other language's subsets while its own font is still loading.
+// latin: like lang, but Japanese text draws Latin letters, digits and symbols with the Korean/English brand font
+// (a copy of its faces limited to Latin by unicode-range) and kana/kanji with the Japanese font.
+const split = mode === 'lang' || mode === 'latin';
+const stack = split ? `${ko.family}, ${fallback}` : `${ko.family}, ${ja.family}, ${fallback}`;
+const stackJa = mode === 'latin' && ko.css ? `"Lab Latin", ${ja.family}, ${fallback}` : split ? `${ja.family}, ${fallback}` : stack;
+root.style.setProperty('--stack', stack);
+root.style.setProperty('--stack-ja', stackJa);
+
+const U = {
+  ko: { search: '피규어, 작품, 캐릭터 검색', popular: '지금 인기', ip: '인기 IP', detail: '상품', where: '판매처', release: '발매', tabs: ['홈', '커뮤니티', '탐색', '라이브러리', '마이'], spec: '글자 크기 견본', avail: { in_stock: '재고 있음', preorder: '예약', sold_out: '품절', PREORDER: '예약', IN_STOCK: '재고 있음', SOLD_OUT: '품절' } },
+  en: { search: 'Search figures, works, characters', popular: 'Popular now', ip: 'Popular IPs', detail: 'Product', where: 'Where to buy', release: 'Release', tabs: ['Home', 'Community', 'Explore', 'Library', 'My'], spec: 'Type scale', avail: { in_stock: 'In stock', preorder: 'Pre-order', sold_out: 'Sold out', PREORDER: 'Pre-order', IN_STOCK: 'In stock', SOLD_OUT: 'Sold out' } },
+  ja: { search: 'フィギュア・作品・キャラクターを検索', popular: 'いま人気', ip: '人気のIP', detail: '商品', where: '販売店', release: '発売', tabs: ['ホーム', 'コミュニティ', '探す', 'ライブラリ', 'マイ'], spec: '文字サイズ見本', avail: { in_stock: '在庫あり', preorder: '予約受付中', sold_out: '品切れ', PREORDER: '予約受付中', IN_STOCK: '在庫あり', SOLD_OUT: '品切れ' } },
+}[loc];
+const d = D[loc];
+const hasKana = /[぀-ヿ一-鿿]/;
+// In lang mode, Japanese text inside non-Japanese pages is marked lang="ja", as the new web should do.
+const t = (s) => { const e = document.createElement('span'); e.textContent = s; if (mode === 'lang' && loc !== 'ja' && /[぀-ヿ]/.test(s)) e.lang = 'ja'; return e.outerHTML; };
+const money = (o) => { const digits = { JPY: 0, KRW: 0 }[o.cur] ?? 2; return new Intl.NumberFormat(loc, { style: 'currency', currency: o.cur }).format(o.amount / 10 ** digits); };
+const rel = (s) => { if (!s) return ''; const [y, m] = s.split('-'); return new Intl.DateTimeFormat(loc, { year: 'numeric', month: 'long' }).format(new Date(+y, (+m || 1) - 1, 1)); };
+const p = d.product;
+document.getElementById('search').textContent = U.search;
+document.getElementById('tabs').innerHTML = U.tabs.map((x) => `<span>${x}</span>`).join('');
+document.getElementById('content').innerHTML = `
+  <section><h2>${U.ip}</h2><div class="chips">${d.topics.map((x) => `<span class="chip">${t(x)}</span>`).join('')}</div></section>
+  <section><h2>${U.popular}</h2><div class="grid">${d.list.slice(0, 8).map((x) => `
+    <div class="card"><img src="${pick(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" width="500" height="500">
+      <div class="name">${t(x.name)}</div>
+      <div class="meta"><span class="badge">${U.avail[x.avail] || x.avail || ''}</span><span>${x.topics.map(t).join(' · ')}</span><span class="num">♥ ${x.likes}</span></div></div>`).join('')}</div></section>
+  <section class="hero"><img src="${pick(p.img).replace(/\/pictures\/[sm]\//, '/pictures/l/')}" alt="" referrerpolicy="no-referrer" width="500" height="500">
+    <h1>${t(p.name)}</h1>
+    <div class="chips">${p.topics.map((x) => `<span class="chip">${t(x)}</span>`).join('')}</div>
+    <p class="desc"><b>${U.release}</b> <span class="num">${rel(p.release)}</span> · ${U.avail[p.avail] || ''}</p>
+    <h2 style="margin-top:16px">${U.where}</h2>
+    ${d.offers.map((o) => `<div class="row"><span class="store">${t(o.store)}</span><span><span class="price">${money(o)}</span> <span class="badge">${U.avail[o.avail] || ''}</span></span></div>`).join('')}
+    <p class="desc">${t(p.desc)}</p></section>
+  <section><h2>${U.spec}</h2><div class="spec">${[11, 12, 14, 16, 20, 28].map((s) => `<div style="font-size:${s}px;font-weight:${s >= 20 ? 'var(--title-w)' : 400}"><span class="num">${s}</span> ${t(d.list[1].name)}</div>`).join('')}
+    <div style="font-size:16px"><span style="font-weight:400">400</span> <span style="font-weight:600">600</span> <span style="font-weight:700">700</span> <span style="font-weight:800">800</span> <span class="num price">¥12,800 ₩128,000 $92.24</span></div></div></section>`;
+
+// Load fonts: fetch each stylesheet, make its url() absolute, inline it so unicode-range rules can be read.
+const faces = {};
+async function loadCss(font) {
+  if (!font.css) return;
+  try {
+    const text = await (await fetch(font.css)).text();
+    const fixed = text.replace(/url\((['"]?)(?!https?:|data:)([^'")]+)\1\)/g, (m, qq, u) => `url("${new URL(u, font.css).href}")`);
+    let css = fixed;
+    if (font === ko && mode === 'latin' && (loc === 'ja' || document.querySelector('[lang="ja"]'))) {
+      const fam = ko.family.replace(/"/g, '');
+      const latin = 'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20A0-20CF, U+2122, U+2190-2199, U+2212, U+2215';
+      css = (loc === 'ja' ? '' : css) + fixed.split('@font-face').slice(1).filter((b) => /U\+0-FF|U\+0000-00FF|U\+20,|U\+20-|U\+0020/.test(b) || !/unicode-range/.test(b))
+        .map((b) => '@font-face' + b.replace(new RegExp(`font-family:\\s*['"]?${fam}['"]?`), 'font-family:"Lab Latin"').replace(/unicode-range:[^;}]+/, 'unicode-range:' + latin)).join('');
+    }
+    const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    for (const block of fixed.split('@font-face').slice(1)) {
+      const fam = (block.match(/font-family:\s*['"]?([^;'"]+)/) || [])[1];
+      const rng = (block.match(/unicode-range:\s*([^;}]+)/) || [])[1];
+      if (!fam) continue;
+      const set = faces[fam] || (faces[fam] = { all: false, ranges: [] });
+      if (!rng) set.all = true; else for (const part of rng.split(',')) { const [a, b] = part.trim().slice(2).split('-'); set.ranges.push([parseInt(a, 16), parseInt(b || a, 16)]); }
+    }
+  } catch (e) { faces.__error = String(e); }
+}
+const covers = (familyCss, cp) => {
+  const name = familyCss.replace(/"/g, '').trim();
+  const f = faces[name];
+  if (!f) return /system|apple|malgun|hiragino|yu gothic|meiryo|noto sans (kr|jp)|sans-serif/i.test(name); // installed fonts: assume they cover
+  return f.all || f.ranges.some(([a, b]) => cp >= a && cp <= b);
+};
+const familyFor = (stackStr, cp) => stackStr.split(',').map((s) => s.trim()).find((fam) => covers(fam, cp)) || 'fallback';
+
+const t0 = performance.now();
+// lang mode: add a language's font stylesheet only when the page has text in that language
+// (inserting a stylesheet was seen to fetch its files even when no element used the family).
+const needKo = mode === 'mix' || loc !== 'ja' || (mode === 'latin' && !!ko.css);
+const needJa = mode === 'mix' || loc === 'ja' || document.querySelector('[lang="ja"]');
+Promise.all([needKo ? loadCss(ko) : null, needJa && ko !== ja ? loadCss(ja) : null]).then(async () => {
+  await document.fonts.ready;
+  await new Promise((r) => setTimeout(r, 400));
+  await document.fonts.ready;
+  const readyMs = Math.round(performance.now() - t0);
+  const res = performance.getEntriesByType('resource');
+  const fontRes = res.filter((r) => /\.woff2?($|\?)|fonts\.gstatic\.com\/s\//.test(r.name));
+  const kb = Math.round(fontRes.reduce((s, r) => s + (r.encodedBodySize || r.transferSize || 0), 0) / 1024);
+  // Mixing: Japanese runs (kana/kanji) whose characters resolve to more than one font family.
+  let runs = 0, mixed = 0; const examples = [];
+  const walker = document.createTreeWalker(document.getElementById('content'), NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode; const el = node.parentElement;
+    const st = getComputedStyle(el).fontFamily;
+    for (const run of node.textContent.match(/[぀-ヿ一-鿿々ー]+/g) || []) {
+      if (run.length < 2) continue;
+      runs++;
+      const fams = new Set([...run].map((c) => familyFor(st, c.codePointAt(0))));
+      if (fams.size > 1) { mixed++; if (examples.length < 4) examples.push(run); }
+    }
+  }
+  // Reflow risk: product-name line counts with the web font vs with the plain fallback.
+  const names = [...document.querySelectorAll('.card .name, .hero h1')];
+  const linesNow = names.map((n) => Math.round(n.scrollHeight / parseFloat(getComputedStyle(n).lineHeight)));
+  const hNow = document.getElementById('content').scrollHeight;
+  root.style.setProperty('--stack', fallback); root.style.setProperty('--stack-ja', fallback);
+  const linesFb = names.map((n) => Math.round(n.scrollHeight / parseFloat(getComputedStyle(n).lineHeight)));
+  const hFb = document.getElementById('content').scrollHeight;
+  root.style.setProperty('--stack', stack); root.style.setProperty('--stack-ja', stackJa);
+  const changed = linesNow.filter((v, i) => v !== linesFb[i]).length;
+  const result = {
+    id: q.get('id'), lang: loc, ko: q.get('ko'), ja: q.get('ja'), mode,
+    fontFiles: fontRes.length, fontKB: kb, readyMs,
+    jaRuns: runs, jaMixed: mixed, jaMixedPct: runs ? Math.round((mixed / runs) * 100) : 0, mixedExamples: examples,
+    namesReflowed: changed, namesTotal: names.length, heightDiffPct: Math.round((Math.abs(hNow - hFb) / hFb) * 1000) / 10,
+    error: faces.__error || null,
+  };
+  // Sharpness on a 3x phone screen: source pixels / pixels needed. Below 1 looks soft.
+  const imgs = [...document.querySelectorAll('.card img, .hero img')].filter((i) => i.naturalWidth);
+  const sharp = imgs.map((i) => i.naturalWidth / (i.clientWidth * 3));
+  result.imgSharpMin = sharp.length ? Math.round(Math.min(...sharp) * 100) / 100 : null;
+  result.imgSharpMedian = sharp.length ? Math.round(sharp.sort((a, b) => a - b)[Math.floor(sharp.length / 2)] * 100) / 100 : null;
+  result.imgSize = size;
+  window.LAB_RESULT = result;
+  parent.postMessage({ lab: result }, '*');
+});
+</script>
+</body>
+</html>

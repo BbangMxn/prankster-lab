@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Prankster 발견 시제품</title>
+<link rel="preconnect" href="https://st.cdjapan.co.jp">
+<script>
+  // theme before first paint (no light flash): 'system' follows prefers-color-scheme, like the live shell-provider
+  (function () { var t = 'system'; try { t = JSON.parse(localStorage.getItem('pk.theme')) || 'system'; } catch (e) {}
+    var q = matchMedia('(prefers-color-scheme: dark)');
+    var set = function () { document.documentElement.dataset.theme = t === 'system' ? (q.matches ? 'dark' : 'light') : t; };
+    set(); q.addEventListener('change', function () { if (t === 'system') set(); });
+    window.__setTheme = function (v) { t = v; set(); }; })();
+</script>
+<link rel="stylesheet" href="style.css?v=36">
+<script src="data.js?v=36"></script>
+<script src="ips.js?v=36"></script>
+<script src="community.js?v=36"></script>
+<script src="review.js?v=36"></script>
+</head>
+<body>
+<div id="app"></div>
+<script src="live.js?v=36"></script>
+</body>
+</html>

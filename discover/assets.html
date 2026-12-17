@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prankster 에셋 견본</title>
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+  body { padding: 24px var(--grid-margin) 64px; }
+  h1 { margin: 0 0 4px; font-size: 28px; font-weight: 900; letter-spacing: -.035em; }
+  .lead { margin: 0 0 32px; color: var(--prankster-muted); font-size: 14px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .icons div { display: grid; justify-items: center; gap: 8px; padding: 16px 4px; border-radius: var(--prankster-radius-control); background: var(--prankster-soft); font-size: 11px; color: var(--prankster-meta); }
+  .icons svg { width: 28px; height: 28px; color: var(--prankster-ink); }
+  .row2 { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; }
+  .row2 figure { margin: 0; display: grid; gap: 6px; font-size: 12px; color: var(--prankster-meta); }
+  .row2 img { border-radius: var(--prankster-radius-media); background: var(--prankster-soft); }
+  section { margin-top: 40px; }
+</style>
+</head>
+<body>
+<h1>에셋 견본</h1>
+<p class="lead">발견 시제품이 쓰는 에셋. 아이콘은 라이브 웹과 같은 Phosphor 원본(고정 커밋, MIT), 로고와 마스코트는 라이브 웹 원본 파일을 그대로 쓴다.</p>
+
+<section><div class="section-head"><h2>아이콘 (Phosphor Regular)</h2></div><div class="icons" id="icons"></div></section>
+
+<section><div class="section-head"><h2>로고·마스코트</h2></div>
+  <div class="row2">
+    <figure><span class="wordmark-badge" style="--badge:64px"><i class="depth"></i><i class="face"></i></span>헤더 로고 배지 (wordmark.webp 마스크)</figure>
+    <figure><div class="mascot" aria-hidden="true"><span></span></div>걷는 마스코트 (목록 끝·빈 상태)</figure>
+  </div></section>
+
+<section><div class="section-head"><h2>스티커·메타 줄</h2></div>
+  <div class="line" style="font-size:13px"><span class="sticker">예약중</span><span class="sticker">D-13</span><span class="edition">재판</span><span class="new-mark">새 소식</span><b>발매일 확정</b><span>2027년 1월 30일 발매</span></div></section>
+
+<section><div class="section-head"><h2>대체 이미지·공유 이미지</h2></div>
+  <div class="row2">
+    <figure><img src="assets/placeholder-product.svg" width="200" height="200" alt="">사진 없는 상품 타일</figure>
+    <figure><img src="assets/og-template.svg" width="480" height="252" alt="">공유 이미지 틀 1200×630 (실서비스는 PNG로 굽기)</figure>
+  </div></section>
+<script>
+  fetch('assets/icons.json').then((r) => r.json()).then((m) => {
+    document.getElementById('icons').innerHTML = m.icons.map((i) => `<div><svg aria-hidden="true"><use href="assets/icons.svg#${i.id}"/></svg><b>${i.id}</b><span>${i.source.replace('regular/', '')}</span></div>`).join('');
+  });
+</script>
+</body>
+</html>

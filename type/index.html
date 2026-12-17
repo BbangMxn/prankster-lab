@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글꼴 조합 시험판 · Prankster</title>
+<script src="fonts.js"></script>
+<style>
+  body { margin: 0; font: 13px/1.5 system-ui, "Malgun Gothic", sans-serif; background: #f4f4f4; color: #111; }
+  .top { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: end; padding: 12px 16px; background: #fff; border-bottom: 1px solid #ddd; position: sticky; top: 0; z-index: 3; }
+  label { display: grid; gap: 2px; font-weight: 600; font-size: 12px; color: #444; }
+  select, input { font: inherit; padding: 3px 6px; }
+  .cols { display: flex; gap: 12px; padding: 12px; align-items: flex-start; transform-origin: 0 0; }
+  .col { flex: 0 0 auto; width: 412px; background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 10px; }
+  .col h3 { margin: 0 0 8px; font-size: 14px; }
+  .col .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-bottom: 8px; }
+  .col .ctl label:first-child { grid-column: 1 / -1; }
+  .col .ctl select { width: 100%; min-width: 0; }
+  iframe { width: 390px; height: 760px; border: 1px solid #ccc; border-radius: 22px; background: #fff; display: block; }
+  .m { margin-top: 8px; font-size: 12px; display: grid; grid-template-columns: auto auto; gap: 2px 10px; }
+  .m b { font-variant-numeric: tabular-nums; }
+  .bad { color: #c00; } .ok { color: #070; }
+  table { border-collapse: collapse; margin: 0 16px 24px; background: #fff; font-variant-numeric: tabular-nums; }
+  th, td { border: 1px solid #ddd; padding: 4px 8px; text-align: left; }
+  th { background: #fafafa; }
+  .note { margin: 0 16px 12px; color: #555; max-width: 1100px; }
+  button { font: inherit; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<div class="top">
+  <label>언어 <select id="lang"><option value="ja">日本語 (ja)</option><option value="ko">한국어 (ko)</option><option value="en">English (en)</option></select></label>
+  <label>기본 글자 <select id="base"><option>13px</option><option selected>14px</option><option>15px</option><option>16px</option></select></label>
+  <label>본문 줄 간격 <select id="lh"><option>1.4</option><option selected>1.5</option><option>1.6</option><option>1.7</option></select></label>
+  <label>제목 굵기 <select id="title-w"><option>600</option><option selected>700</option><option>800</option></select></label>
+  <label>자간 <select id="ls"><option value="0em" selected>0</option><option value="-0.01em">-1%</option><option value="-0.02em">-2%</option></select></label>
+  <label>카드 이름 줄 <select id="clamp"><option selected>2</option><option>3</option></select></label>
+  <label>한국어 단어 단위 줄바꿈 <select id="keep"><option value="0">끔(지금)</option><option value="1">켬 (keep-all)</option></select></label>
+  <label>숫자 폭 고정 <select id="tnum"><option value="1">켬</option><option value="0">끔</option></select></label>
+  <label>사진 비율 <select id="ratio"><option value="1">1:1</option><option value="3/4" selected>3:4 (세로)</option><option value="4/5">4:5</option></select></label>
+  <label>사진 맞춤 <select id="fit"><option value="contain">전체 보이기</option><option value="cover">꽉 채우기(잘림)</option></select></label>
+  <label>사진 크기 <select id="img"><option value="m">m 240px</option><option value="l" selected>l 500px</option><option value="x">x 1000px</option></select></label>
+  <label>카드 간격 <select id="gap"><option value="normal">보통</option><option value="tight">좁게</option></select></label>
+  <label>테마 <select id="theme"><option>light</option><option>dark</option></select></label>
+  <label>화면 수 <select id="ncols"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+  <button id="all">모든 조합 측정</button>
+</div>
+<p class="note">각 화면은 실제 공개 API 응답(2026-12-17 스냅숏)으로 그린 모바일 390px 화면입니다. 글꼴 파일 수·무게는 그 화면에 나온 글자만큼 받은 양입니다(브라우저 캐시가 있으면 시간은 짧게 나옵니다). <b>일본어 섞임</b>은 일본어 단어 하나가 두 글꼴 이상으로 그려지는 비율, <b>줄 수 바뀜</b>은 글꼴이 도착할 때 상품 이름 줄 수가 바뀌는(화면이 밀리는) 개수입니다.</p>
+<div class="cols" id="cols"></div>
+<table id="log"><thead><tr><th>조합</th><th>언어</th><th>방식</th><th>글꼴 파일</th><th>무게 KB</th><th>준비 ms</th><th>일본어 섞임</th><th>줄 수 바뀜</th><th>높이 차</th></tr></thead><tbody></tbody></table>
+<script>
+const F = window.LAB_FONTS;
+const opts = (group, sel) => Object.entries(F[group]).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.label}</option>`).join('');
+const presetOpts = (sel) => Object.entries(F.presets).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${v.label}</option>`).join('');
+const startPresets = ['now', 'wantedsysja', 'pretsysja', 'noto'];
+const shared = ['lang', 'base', 'lh', 'title-w', 'ls', 'clamp', 'keep', 'tnum', 'theme', 'ratio', 'fit', 'img', 'gap'];
+const val = (id) => document.getElementById(id).value;
+function makeCols() {
+  const n = +val('ncols'); const box = document.getElementById('cols'); box.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const pr = F.presets[startPresets[i] || 'noto'];
+    const c = document.createElement('div'); c.className = 'col'; c.dataset.i = i;
+    c.innerHTML = `<h3>화면 ${String.fromCharCode(65 + i)}</h3><div class="ctl">
+      <label>조합 <select class="preset"><option value="">직접 고르기</option>${presetOpts(startPresets[i] || 'noto')}</select></label>
+      <label>한국어·영어 <select class="ko">${opts('ko', pr.ko)}</select></label>
+      <label>일본어 <select class="ja">${opts('ja', pr.ja)}</select></label>
+      <label>방식 <select class="mode"><option value="mix" ${pr.mode === 'mix' ? 'selected' : ''}>한 줄로 섞음(지금)</option><option value="lang" ${pr.mode === 'lang' ? 'selected' : ''}>언어별 분리</option><option value="latin" ${pr.mode === 'latin' ? 'selected' : ''}>언어별 + 영문·숫자는 브랜드 글꼴</option></select></label></div>
+      <iframe></iframe><div class="m"></div>`;
+    box.appendChild(c);
+    c.querySelector('.preset').onchange = (e) => { const p = F.presets[e.target.value]; if (!p) return; c.querySelector('.ko').value = p.ko; c.querySelector('.ja').value = p.ja; c.querySelector('.mode').value = p.mode; load(c); };
+    for (const s of ['.ko', '.ja', '.mode']) c.querySelector(s).onchange = () => { c.querySelector('.preset').value = ''; load(c); };
+    load(c);
+  }
+}
+let seq = 0;
+function url(ko, ja, mode, id) {
+  const q = new URLSearchParams({ ko, ja, mode, id, t: Date.now() + '-' + seq++ });
+  for (const k of shared) q.set(k, val(k));
+  return 'frame.html?' + q;
+}
+function load(c) {
+  const id = c.dataset.i + ':' + seq;
+  c.dataset.pending = id;
+  c.querySelector('.m').textContent = '측정 중…';
+  c.querySelector('iframe').src = url(c.querySelector('.ko').value, c.querySelector('.ja').value, c.querySelector('.mode').value, id);
+}
+const label = (r) => `${F.ko[r.ko].label} + ${F.ja[r.ja].label}`;
+const fmt = (r) => [
+  ['글꼴 파일', `${r.fontFiles}개`], ['무게', `${r.fontKB} KB`], ['준비', `${r.readyMs} ms`],
+  ['일본어 섞임', `<span class="${r.jaMixed ? 'bad' : 'ok'}">${r.jaMixed}/${r.jaRuns} (${r.jaMixedPct}%)</span>${r.mixedExamples.length ? ' 예: ' + r.mixedExamples.join(', ') : ''}`],
+  ['줄 수 바뀜', `<span class="${r.namesReflowed ? 'bad' : 'ok'}">${r.namesReflowed}/${r.namesTotal}</span>`], ['높이 차', `${r.heightDiffPct}%`],
+  ['사진 선명도(폰 3배)', r.imgSharpMin == null ? '-' : `<span class="${r.imgSharpMin < 1 ? 'bad' : 'ok'}">가장 낮음 ${r.imgSharpMin} · 중앙 ${r.imgSharpMedian}</span> (1 이상이면 선명)`],
+].map(([k, v]) => `<span>${k}</span><b>${v}</b>`).join('');
+const results = [];
+window.addEventListener('message', (e) => {
+  const r = e.data && e.data.lab; if (!r) return;
+  results.push(r);
+  const c = [...document.querySelectorAll('.col')].find((x) => x.dataset.pending === r.id);
+  if (c) c.querySelector('.m').innerHTML = fmt(r);
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${label(r)}</td><td>${r.lang}</td><td>${{ mix: '섞음', lang: '언어별', latin: '언어별+영문 브랜드' }[r.mode]}</td><td>${r.fontFiles}</td><td>${r.fontKB}</td><td>${r.readyMs}</td><td>${r.jaMixed}/${r.jaRuns}</td><td>${r.namesReflowed}/${r.namesTotal}</td><td>${r.heightDiffPct}%</td>`;
+  document.querySelector('#log tbody').appendChild(tr);
+  if (window.__queue && r.id === 'all') window.__next();
+});
+// Measure every preset in every language, one hidden frame at a time.
+document.getElementById('all').onclick = () => {
+  const jobs = [];
+  for (const lang of ['ko', 'en', 'ja']) for (const p of Object.values(F.presets)) jobs.push({ lang, ...p });
+  const fr = document.createElement('iframe'); fr.style.cssText = 'position:absolute;left:-9999px;width:390px;height:760px'; document.body.appendChild(fr);
+  window.__queue = jobs;
+  window.__next = () => {
+    const j = window.__queue.shift();
+    if (!j) { window.__queue = null; fr.remove(); window.LAB_ALL = results.slice(); return; }
+    const q = new URLSearchParams({ ko: j.ko, ja: j.ja, mode: j.mode, id: 'all', t: Date.now() });
+    for (const k of shared) q.set(k, k === 'lang' ? j.lang : val(k));
+    fr.src = 'frame.html?' + q;
+  };
+  window.__next();
+};
+for (const k of shared) document.getElementById(k).onchange = () => document.querySelectorAll('.col').forEach(load);
+document.getElementById('ncols').onchange = () => { makeCols(); fit(); };
+// Shrink the frames together so every phone screen fits the window side by side.
+function fit() { const n = +val('ncols'); const z = Math.min(1, (document.documentElement.clientWidth - 8) / (n * 424 + 24)); document.getElementById('cols').style.zoom = z; }
+window.addEventListener('resize', fit);
+window.LAB_RESULTS = results;
+makeCols();
+fit();
+</script>
+</body>
+</html>

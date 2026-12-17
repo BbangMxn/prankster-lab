@@ -1,0 +1,237 @@
+{
+ "repo": "https://github.com/phosphor-icons/core",
+ "commit": "2b75f3ad12b420c9504ef05df8d2564a28f8500e",
+ "license": "MIT",
+ "icons": [
+  {
+   "id": "compass",
+   "source": "regular/compass",
+   "sha256": "00c7e42415f795fcea90bd9dc0b2c8266b4e9601d2937cb122cd03b7e9e9e198"
+  },
+  {
+   "id": "heart",
+   "source": "regular/heart",
+   "sha256": "312dee73d1d969631d5498012f619ccf4edbdf31e1be3e65af4f4f1b3ac1b2dd"
+  },
+  {
+   "id": "heart-fill",
+   "source": "fill/heart-fill",
+   "sha256": "d90560d4f762f1b345bd2322cd1ef696926ffa74b0c1396933b6d926faf8341e"
+  },
+  {
+   "id": "user",
+   "source": "regular/user",
+   "sha256": "787434f7fef95f20e137d309d3c6b8b471548c55c9dfc137ae10625d70959d11"
+  },
+  {
+   "id": "search",
+   "source": "regular/magnifying-glass",
+   "sha256": "f9fa2561978a9a3291e8ae0ebfcb651104f5069fade8f84871627bca68889cde"
+  },
+  {
+   "id": "cabinet",
+   "source": "regular/squares-four",
+   "sha256": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87"
+  },
+  {
+   "id": "arrow-left",
+   "source": "regular/arrow-left",
+   "sha256": "3c2001cf957d182fc54927e4b286cc8cf66dd97830f441ca2650d42a63a9006a"
+  },
+  {
+   "id": "chevron-right",
+   "source": "regular/caret-right",
+   "sha256": "e6dec01e074807965b7f3146b976a9b5e82c31d9c2c88aeb52e77cc2ab16c1d7"
+  },
+  {
+   "id": "close",
+   "source": "regular/x",
+   "sha256": "7397b15e1fa66eaf6ff9b59fe91d483cb5c3bcf75b2fe052097ab6f0593b513a"
+  },
+  {
+   "id": "share",
+   "source": "regular/share-network",
+   "sha256": "e6923db3591f797c89c36671aad3e20effd7b06e6eb400b2a7ffb6daaed0474a"
+  },
+  {
+   "id": "external",
+   "source": "regular/arrow-up-right",
+   "sha256": "44db5257b360ec04863eb6daaa41f220c8b714d23fb81403517d0a30acfda9f4"
+  },
+  {
+   "id": "plus",
+   "source": "regular/plus",
+   "sha256": "d688feb9dd2e41c1721d6906a05a2a42e18cd774762fe706d72b2bdfd91cddc4"
+  },
+  {
+   "id": "check",
+   "source": "regular/check",
+   "sha256": "cbb89a8c42f283d4f846eb935e05d88c1be04462f16480e068c0f82b9ce40b12"
+  },
+  {
+   "id": "more",
+   "source": "regular/dots-three",
+   "sha256": "ca4e748007101155641ec3041cd129bb03a8030d0eed16e313b9dd75e6beac77"
+  },
+  {
+   "id": "bell",
+   "source": "regular/bell",
+   "sha256": "439b02c746ff59945b6175c6d327113ca3f7a729a43d5bcafb278a0f11ee34b5"
+  },
+  {
+   "id": "camera",
+   "source": "regular/camera",
+   "sha256": "e1fb071d5326bc4de193746b38457a6f73c89df90d65d33eaa8386eb22b219f5"
+  },
+  {
+   "id": "info",
+   "source": "regular/info",
+   "sha256": "438a1f319d53d86e840af73fb7b1d224c9224a437b9fa449a4e2cb45a82a3552"
+  },
+  {
+   "id": "eye-off",
+   "source": "regular/eye-slash",
+   "sha256": "070b0296a7df89ebf4cec12436e323b5531d458aa9aed3608924085889e1fd17"
+  },
+  {
+   "id": "flag",
+   "source": "regular/flag",
+   "sha256": "2460f65cc31b6c3ab52ff936b56cfd38b3f179aab5c27fbd810f177d0c7ad24d"
+  },
+  {
+   "id": "spark",
+   "source": "regular/sparkle",
+   "sha256": "9e2c17a26564098cb48dd95737a83c742156f755f13cedaa30f9d864d0e3eb76"
+  },
+  {
+   "id": "calendar",
+   "source": "regular/calendar-blank",
+   "sha256": "6268583ae0ea04e93fd24f1e70d47a8e8d79c88fc304af397b95b318980215d6"
+  },
+  {
+   "id": "store",
+   "source": "regular/storefront",
+   "sha256": "b1e1288fc8b38ddf011dfc23a5f1754d30c296a56d143c67b4ed710ff58d8a62"
+  },
+  {
+   "id": "tag",
+   "source": "regular/tag",
+   "sha256": "56633631b2e56436c33010c432f5da46533d2cfcae9773e694ee90ad43d96d69"
+  },
+  {
+   "id": "ruler",
+   "source": "regular/ruler",
+   "sha256": "97570b977963d6f86ec87df5b89e1778d2f5d9bc2c2fade4fb0f98de022df210"
+  },
+  {
+   "id": "box",
+   "source": "regular/package",
+   "sha256": "b190e7e8f5c6e68be08e9fca1310d0f2c341aa7f1384aa99457206fab755e1f6"
+  },
+  {
+   "id": "paint",
+   "source": "regular/paint-brush",
+   "sha256": "71f96a0b1a20e671a4af66d3b6bfaa41cf01778ad858193515d0268f07666972"
+  },
+  {
+   "id": "images",
+   "source": "regular/images",
+   "sha256": "7e8e0035864a6cc3e0ea1e0441d073b582001b74c374939fd8ece6ff55101a2b"
+  },
+  {
+   "id": "layers",
+   "source": "regular/stack",
+   "sha256": "ee9eaaeb345e8a28c9662cf8a59147cb86080bd922e41f143444189e0116ea7e"
+  },
+  {
+   "id": "magnify-plus",
+   "source": "regular/magnifying-glass-plus",
+   "sha256": "c61e00fdb994983b59cab26905a7ed45342d7319115d29f50050e26d1f210cb1"
+  },
+  {
+   "id": "rotate",
+   "source": "regular/arrows-clockwise",
+   "sha256": "2e80fbc9c5c37553934c9ebbd6324bf7fabe9a4b4d7c2445d99edfce55cc22df"
+  },
+  {
+   "id": "chat",
+   "source": "regular/chat-circle",
+   "sha256": "09e36aa820a39bbc8cffe705ad84c836d1e5733f83dc1d2212a965fdacdf4a67"
+  },
+  {
+   "id": "users",
+   "source": "regular/users",
+   "sha256": "b3385e4c6aa03f7e16d1b03887c2cdff9900f5a7edbd5ea5176055938ccfb908"
+  },
+  {
+   "id": "warning",
+   "source": "regular/warning",
+   "sha256": "047c8edbdfddb9f1692bbf56acc85b7e4649b567c60eb39470e98e4f9ddc6a2e"
+  },
+  {
+   "id": "image",
+   "source": "regular/image",
+   "sha256": "642a0575f7b5a7ea2f5fefa6f27a5dc57683911845b85213a7e33652c2a3179d"
+  },
+  {
+   "id": "moon",
+   "source": "regular/moon",
+   "sha256": "5c91f82aea4e7b53305bf29628caebc22a1198ba9fa46c62eef13fb8b3c3f21d"
+  },
+  {
+   "id": "sun",
+   "source": "regular/sun",
+   "sha256": "8df1c7b747774f8b2c1fe353b1b785c74aac35bfa50f2ed7d8d9a85a4191b2ac"
+  },
+  {
+   "id": "globe",
+   "source": "regular/globe",
+   "sha256": "3b53d207c09fc72de699c8b2149892e065b570b3ae144412ae53244b0a0f7977"
+  },
+  {
+   "id": "funnel",
+   "source": "regular/funnel",
+   "sha256": "26b847aa9f8566707443669502dcf08bf0a2d1d3cfb2dc1136842f4033104abb"
+  },
+  {
+   "id": "grid",
+   "source": "regular/squares-four",
+   "sha256": "f70d6b20e08e028ab5b1714077681910a2431092cf7a23b82366ddaec554ab87"
+  },
+  {
+   "id": "list",
+   "source": "regular/list",
+   "sha256": "fb1851842c74b40a3f42ce3d6ae0e67ede556b624218e79c0f4ead7d9ceec51f"
+  },
+  {
+   "id": "bookmark",
+   "source": "regular/bookmark-simple",
+   "sha256": "493a836009ab98f8d4ca84f088cc03f2785cdee86daa1643e003865ff3168b41"
+  },
+  {
+   "id": "star",
+   "source": "regular/star",
+   "sha256": "165cd96e51d60442fb9c7aa89592fa6ef28f22d18368c85771be302c2e977101"
+  },
+  {
+   "id": "ticket",
+   "source": "regular/ticket",
+   "sha256": "1e168a9edcbdda845cbc2a9a1eb5dfa1499bf7974351750e81ea142ecdde7335"
+  },
+  {
+   "id": "truck",
+   "source": "regular/truck",
+   "sha256": "bd8d8f6c139f016398677ad6d724f10f714b0a9908dd7eeed479e5c9e6561dde"
+  },
+  {
+   "id": "currency",
+   "source": "regular/currency-krw",
+   "sha256": "b318be1f8d876f4dd48f829606ef4fd5ad35cedbe5715ee8fd5967e69303a57f"
+  },
+  {
+   "id": "upload",
+   "source": "regular/upload-simple",
+   "sha256": "d2b22b75affd718a4a24d71ee71586b277cf48ddb7d52b7d7d0a85b47f8b12d1"
+  }
+ ]
+}
